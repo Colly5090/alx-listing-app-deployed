@@ -1,10 +1,11 @@
 import Image from "next/image";
+import { bookingDetailsProps } from "@/interfaces";
 
-const OrderSummary: React.FC<{ bookingDetails: any }> = ({ bookingDetails }) => (
+const OrderSummary: React.FC<{ bookingDetails: bookingDetailsProps }> = ({ bookingDetails }) => (
     <div className="bg-white p-6 shadow-md rounded-lg">
         <h2 className="text-xl font-semibold">Review Order Details</h2>
         <div className="flex items-center mt-4">
-            <Image src={bookingDetails.propertyImage} alt={bookingDetails.propertyName} width={130} height={130} className="object-cover rounded-md" />
+            <Image src='/booking.png' alt='booking' width={130} height={130} className="object-cover rounded-md" />
             <div className="ml-4">
                 <h3 className="text-lg font-semibold">{bookingDetails.propertyName}</h3>
                 <p className="text-sm text-gray-500">4.76 (345 reviews)</p>
@@ -24,7 +25,7 @@ const OrderSummary: React.FC<{ bookingDetails: any }> = ({ bookingDetails }) => 
             </div>
             <div className="flex justify-between mt-2 font-semibold">
                 <p>Grand Total</p>
-                <p>${bookingDetails.bookingFee + bookingDetails.price}</p>
+                <p>${bookingDetails?.bookingFee ?? '' + bookingDetails?.price ?? ''}</p>
             </div>
         </div>
     </div>

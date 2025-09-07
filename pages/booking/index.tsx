@@ -16,15 +16,18 @@ export default function BookingForm() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const handleSubmit = async (e: any) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setLoading(true);
         setError(null);
 
         try {
-            const response = await axios.post("/api/bookings", formData);
+            const response = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/bookings`, formData);
             alert("Booking confirmed!");
+            console.log('the sample', response.data)
+            setFormData(response.data)
         } catch (error) {
+            console.error("booking error", error)
             setError("Failed to submit booking.");
         } finally {
             setLoading(false);

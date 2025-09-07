@@ -60,3 +60,21 @@ export interface PropertyCardProps {
 export interface Property {
   [key: string]: any; // fallback for unknown structure
 } 
+
+export interface bookingDetailsProps {
+  propertyName?: string;
+  propertyImage?: string;
+  startDate?: number;
+  totalNights?: number;
+  bookingFee?: number;
+  price?: number;
+}
+
+export interface Review {
+  id: string | number;
+  comment: string;
+}
+
+export interface ReviewSectionProps {
+  propertyId: string | number
+}

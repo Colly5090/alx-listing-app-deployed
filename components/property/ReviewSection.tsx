@@ -1,9 +1,11 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
+import { ReviewSectionProps } from "@/interfaces";
+import { Review } from "@/interfaces";
 
 
-const ReviewSection: React.FC<{ propertyId: any[] }> = ({ propertyId }) => {
-    const [reviews, setReviews] = useState<any[]>([]);
+const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
+    const [reviews, setReviews] = useState<Review[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
